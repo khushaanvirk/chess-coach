@@ -2,7 +2,7 @@ import { query, type SDKMessage } from "@anthropic-ai/claude-agent-sdk";
 import { mkdtempSync } from "fs";
 import { tmpdir } from "os";
 import { join } from "path";
-import { COACH_MODELS, type CoachModel } from "../models";
+import type { CoachModel } from "../models";
 
 // Server-only. Runs one isolated Claude call through the Agent SDK, which
 // authenticates with the local Claude Code login (your Claude plan).
@@ -86,7 +86,6 @@ export const runStructured = async (
   const onAbort = () => abortController.abort();
   params.signal?.addEventListener("abort", onAbort, { once: true });
 
-  const modelInfo = COACH_MODELS[params.model];
   let apiKeySource = "unknown";
   let toolsAvailable: string[] = [];
   let rejectedResetsAt: number | undefined;
@@ -97,7 +96,10 @@ export const runStructured = async (
       prompt: params.prompt,
       options: {
         model: params.model,
-        ...(modelInfo.supportsEffort ? { effort: "medium" as const } : {}),
+        // Every model offered takes an effort level. Set it rather than rely
+        // on each model's default, which differs (medium on Opus 5.5 and
+        // Haiku 5.5, high on Sonnet 5.5).
+        effort: "medium",
         systemPrompt: `${params.systemPrompt}\n\n${STRUCTURED_OUTPUT_RULE}`,
         tools: [],
         // Isolation: without these, the user's claude.ai connectors (Gmail,

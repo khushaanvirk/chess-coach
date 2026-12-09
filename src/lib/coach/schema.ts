@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { COACH_MODELS, type CoachModel } from "./models";
+import { isCoachModel } from "./models";
 
 // Request bodies for the local coach API. They come from our own page, but
 // they still cross a process boundary and end up in a prompt, so check them.
@@ -72,12 +72,7 @@ export const reviewPacketSchema = z.object({
   moments: z.array(packetMoment).max(MAX_MOMENTS),
 });
 
-const coachModel = z
-  .string()
-  .refine(
-    (value): value is CoachModel => value in COACH_MODELS,
-    "Unknown model"
-  );
+const coachModel = z.string().refine(isCoachModel, "Unknown model");
 
 export const reviewRequestSchema = z.object({
   packet: reviewPacketSchema,

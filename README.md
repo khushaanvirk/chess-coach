@@ -43,7 +43,9 @@ settings, hooks or CLAUDE.md, and a spending cap per run ($0.50 per game review,
 $1.50 per trends run).
 
 Measured cost on Claude Opus 5 (September 2026): about **4–8¢ per game review**
-and about **7¢ for a trends run over 3 games**. Pick Sonnet 5 or Haiku 4.5 in the
+and about **7¢ for a trends run over 3 games**. The coach now runs Claude Opus
+5.5 by default; one review of the test game on it cost 4¢ (December 2026), and
+the trends run has not been measured again. Pick Sonnet 5.5 or Haiku 5.5 in the
 Coach tab to spend less.
 
 ## Setup

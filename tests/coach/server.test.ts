@@ -11,7 +11,7 @@ const fixtureRequest = () => {
   const game = new Chess();
   game.loadPgn(TRAP_PGN);
   const packet = buildReviewPacket({ game, gameEval: trapEval(), userSide: "w" });
-  return { packet, gameSans: game.history(), model: "claude-opus-5" };
+  return { packet, gameSans: game.history(), model: "claude-opus-5-5" };
 };
 
 describe("request schemas", () => {
@@ -29,7 +29,7 @@ describe("request schemas", () => {
   });
 
   it("needs at least two games for trends", () => {
-    expect(trendsRequestSchema.safeParse({ digests: [], model: "claude-opus-5" }).success).toBe(
+    expect(trendsRequestSchema.safeParse({ digests: [], model: "claude-opus-5-5" }).success).toBe(
       false
     );
   });
