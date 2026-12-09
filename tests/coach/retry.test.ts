@@ -49,9 +49,9 @@ describe("judgeByEngine", () => {
 });
 
 const review = (gameKey: string, createdAt: string, moments: ReviewedMoment[]): CoachReview => ({
-  id: `${gameKey}|claude-opus-5|2`,
+  id: `${gameKey}|claude-opus-5-5|2`,
   gameKey,
-  model: "claude-opus-5",
+  model: "claude-opus-5-5",
   promptVersion: 2,
   createdAt,
   userSide: "w",

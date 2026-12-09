@@ -1,6 +1,6 @@
 import { Box, Chip, Stack, Typography } from "@mui/material";
 import NextLink from "next/link";
-import { COACH_MODELS } from "@/lib/coach/models";
+import { coachModelLabel } from "@/lib/coach/models";
 import type { GameDigest, TrendsReport } from "@/lib/coach/types";
 
 interface Props {
@@ -131,7 +131,7 @@ export default function ReportView({ report, digests }: Props) {
       </Stack>
 
       <Typography fontSize="0.75rem" color="text.secondary">
-        {report.gameKeys.length} games · {COACH_MODELS[report.model].label} · $
+        {report.gameKeys.length} games · {coachModelLabel(report.model)} · $
         {report.costUsd.toFixed(3)} of plan credit ·{" "}
         {new Date(report.createdAt).toLocaleString()}
       </Typography>

@@ -9,7 +9,7 @@ import {
 } from "@mui/material";
 import { Icon } from "@iconify/react";
 import NextLink from "next/link";
-import { COACH_MODELS } from "@/lib/coach/models";
+import { coachModelLabel } from "@/lib/coach/models";
 import KeyMomentList from "./keyMomentList";
 import ModelSelect from "./modelSelect";
 import SummaryCard from "./summaryCard";
@@ -152,8 +152,8 @@ export default function CoachTab(props: GridProps) {
             rowGap={1}
           >
             <Typography fontSize="0.75rem" color="text.secondary">
-              {COACH_MODELS[review.model].label} · ${review.costUsd.toFixed(3)}{" "}
-              of plan credit · engine depth {review.engine.depth}
+              {coachModelLabel(review.model)} · ${review.costUsd.toFixed(3)} of
+              plan credit · engine depth {review.engine.depth}
             </Typography>
             <Stack direction="row" columnGap={1}>
               {practiceCount > 0 && coach.gameKey && (
